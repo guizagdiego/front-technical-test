@@ -1,0 +1,39 @@
+<nav class="bg-slate-900 text-white shadow-xl sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-20 items-center">
+      <div class="flex items-center gap-2">
+        <div
+          class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xl italic"
+        >
+          B
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a
+          routerLink="/dashboard"
+          routerLinkActive="text-white border-b-2 border-indigo-500"
+          class="text-slate-400 hover:text-white font-bold text-sm transition-all pb-1"
+        >
+          FONDOS
+        </a>
+        <a
+          routerLink="/historial"
+          routerLinkActive="text-white border-b-2 border-indigo-500"
+          class="text-slate-400 hover:text-white font-bold text-sm transition-all pb-1"
+        >
+          HISTORIAL
+        </a>
+      </div>
+
+      <div class="flex items-center bg-slate-800 px-4 py-2 rounded-full border border-slate-700">
+        <span class="text-[10px] font-black text-slate-500 mr-3 uppercase tracking-widest"
+          >Saldo</span
+        >
+        <span class="font-mono font-bold text-indigo-400">
+          {{ state.balance() | currency: 'COP' : '$' : '1.0-0' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</nav>

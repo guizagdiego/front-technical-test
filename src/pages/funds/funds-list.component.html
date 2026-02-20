@@ -1,0 +1,114 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+  @for (fund of availableFunds; track fund.id) {
+    <div
+      class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between relative overflow-hidden"
+    >
+      @if (state.balance() < fund.minimumAmount && !isSubscribed(fund.id)) {
+        <div class="absolute top-0 left-0 w-1 h-full bg-red-400"></div>
+      }
+
+      <div class="flex justify-between items-start mb-4">
+        <span
+          class="px-3 py-1 bg-indigo-50 text-indigo-700 text-[10px] font-black rounded-full uppercase"
+        >
+          {{ fund.category }}
+        </span>
+        <div class="text-right font-mono">
+          <p class="text-slate-400 text-[10px] uppercase font-bold">Monto Mínimo</p>
+          <p
+            [class.text-red-600]="state.balance() < fund.minimumAmount && !isSubscribed(fund.id)"
+            class="text-slate-900 font-bold transition-colors"
+          >
+            {{ fund.minimumAmount | currency: 'COP' : '$' : '1.0-0' }}
+          </p>
+        </div>
+      </div>
+
+      <h3 class="text-slate-800 font-bold text-lg leading-tight mb-6 not-italic">
+        {{ fund.name.replace('_', ' ') }}
+      </h3>
+
+      <div class="mb-6">
+        <p class="text-[10px] text-slate-400 uppercase font-black mb-2 tracking-widest">
+          Canal de Notificación
+        </p>
+
+        <div class="flex gap-2 p-1 bg-slate-100 rounded-xl relative">
+          @if (isSubscribed(fund.id)) {
+            <div
+              class="w-full py-2 text-center text-[11px] font-black text-indigo-600 bg-white rounded-lg shadow-sm uppercase tracking-tighter"
+            >
+              Notificando vía {{ state.metodosPorFondo()[fund.id] }}
+            </div>
+          } @else {
+            <button
+              (click)="selectedMethods[fund.id] = 'email'"
+              [class.bg-white]="selectedMethods[fund.id] === 'email'"
+              [class.text-indigo-600]="selectedMethods[fund.id] === 'email'"
+              [class.shadow-sm]="selectedMethods[fund.id] === 'email'"
+              class="flex-1 py-2 text-[11px] font-bold rounded-lg transition-all text-slate-400 cursor-pointer"
+            >
+              EMAIL
+            </button>
+            <button
+              (click)="selectedMethods[fund.id] = 'sms'"
+              [class.bg-white]="selectedMethods[fund.id] === 'sms'"
+              [class.text-indigo-600]="selectedMethods[fund.id] === 'sms'"
+              [class.shadow-sm]="selectedMethods[fund.id] === 'sms'"
+              class="flex-1 py-2 text-[11px] font-bold rounded-lg transition-all text-slate-400 cursor-pointer"
+            >
+              SMS
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-2 flex items-center gap-2">
+        <button
+          (click)="handleSubscribe(fund)"
+          [disabled]="
+            isSubscribed(fund.id) ||
+            state.balance() < fund.minimumAmount ||
+            !selectedMethods[fund.id]
+          "
+          class="flex-[2] py-3 px-4 rounded-lg font-black text-xs uppercase transition-all bg-slate-900 text-white disabled:bg-slate-200 disabled:text-slate-400 enabled:hover:bg-indigo-600 cursor-pointer"
+        >
+          {{ isSubscribed(fund.id) ? 'ACTIVO' : 'SUSCRIBIR' }}
+        </button>
+
+        <button
+          (click)="handleCancel(fund)"
+          [disabled]="!isSubscribed(fund.id)"
+          class="flex-1 py-3 px-4 rounded-lg font-black text-xs uppercase transition-all enabled:text-red-600 enabled:hover:bg-red-50 disabled:text-slate-300 cursor-pointer"
+        >
+          CANCELAR
+        </button>
+      </div>
+
+      @if (state.balance() < fund.minimumAmount && !isSubscribed(fund.id)) {
+        <div class="mb-4 flex items-center gap-2 p-2 bg-red-50 rounded-lg border border-red-100">
+          <p class="text-[10px] text-red-600 font-black">
+            Saldo insuficiente: Te faltan
+            {{ fund.minimumAmount - state.balance() | currency: 'COP' : '$' : '1.0-0' }} para poder
+            suscribirte.
+          </p>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+@if (showAlertSaldo) {
+  <app-alert
+    [title]="alert.title"
+    [subtitle]="alert.message"
+    [message]="'Saldo actual: ' + (state.balance() | currency: 'COP')"
+    [typeAlert]="alert.typeAlert"
+    [btnAcceptText]="fundToCancel ? 'Sí, Cancelar' : 'Entendido'"
+    [btnCancelText]="'No, Volver'"
+    [showCancel]="!!fundToCancel"
+    (onAccept)="fundToCancel ? confirmCancelAction() : (showAlertSaldo = false)"
+    (onCancel)="showAlertSaldo = false; fundToCancel = null"
+  >
+  </app-alert>
+}
