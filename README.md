@@ -6,7 +6,7 @@ Este proyecto es una aplicación web financiera desarrollada con **Angular 21**,
 
 Puedes probar la aplicación desplegada a través del siguiente enlace:
 
-> **[👉 Ver Aplicación Aquí](https://front-technical-test-11eb8.web.app/)**
+> **[👉 Ver Aplicación Aquí](http://front-technical-test-1992.s3-website.us-east-2.amazonaws.com/)**
 
 ---
 
@@ -50,7 +50,7 @@ ng test
 Si deseas ejecutar este proyecto en tu máquina local, sigue estos pasos:
 
 1. **Clonar el repositorio**
-   git clone [https://github.com/tu-usuario/nombre-del-repo.git](https://github.com/tu-usuario/nombre-del-repo.git)
+   git clone [https://github.com/guizagdiego/front-technical-test.git](https://github.com/guizagdiego/front-technical-test.git)
 
 2. **Instalar dependencias**
    npm install

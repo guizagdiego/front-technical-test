@@ -3,34 +3,41 @@
     <div class="flex justify-between h-20 items-center">
       <div class="flex items-center gap-2">
         <div
-          class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xl italic"
+          class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xl italic shadow-lg shadow-indigo-500/20"
         >
           B
         </div>
       </div>
 
-      <div class="hidden md:flex items-center gap-8">
+      <div class="flex items-center gap-4 sm:gap-8">
         <a
           routerLink="/dashboard"
           routerLinkActive="text-white border-b-2 border-indigo-500"
-          class="text-slate-400 hover:text-white font-bold text-sm transition-all pb-1"
+          class="flex items-center gap-2 text-slate-400 hover:text-white font-bold text-xs sm:text-sm transition-all pb-1"
         >
-          FONDOS
+          <span class="material-symbols-outlined text-lg sm:hidden">dashboard</span>
+          <span class="hidden sm:inline">FONDOS</span>
         </a>
+
         <a
           routerLink="/historial"
           routerLinkActive="text-white border-b-2 border-indigo-500"
-          class="text-slate-400 hover:text-white font-bold text-sm transition-all pb-1"
+          class="flex items-center gap-2 text-slate-400 hover:text-white font-bold text-xs sm:text-sm transition-all pb-1"
         >
-          HISTORIAL
+          <span class="material-symbols-outlined text-lg sm:hidden">history</span>
+          <span class="hidden sm:inline">HISTORIAL</span>
         </a>
       </div>
 
-      <div class="flex items-center bg-slate-800 px-4 py-2 rounded-full border border-slate-700">
-        <span class="text-[10px] font-black text-slate-500 mr-3 uppercase tracking-widest"
-          >Saldo</span
+      <div
+        class="flex items-center bg-slate-800 px-3 py-2 sm:px-4 rounded-full border border-slate-700 shadow-inner"
+      >
+        <span
+          class="hidden xs:inline text-[10px] font-black text-slate-500 mr-2 sm:mr-3 uppercase tracking-widest"
         >
-        <span class="font-mono font-bold text-indigo-400">
+          Saldo
+        </span>
+        <span class="font-mono font-bold text-indigo-400 text-sm sm:text-base">
           {{ state.balance() | currency: 'COP' : '$' : '1.0-0' }}
         </span>
       </div>
